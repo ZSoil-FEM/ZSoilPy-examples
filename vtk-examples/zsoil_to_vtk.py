@@ -1,6 +1,6 @@
 #-------------------------------------------------------------------------------
 # Name:        zsoil_to_vtk
-# Purpose:     Read a ZSoil project (mesh + full result history) via the ZSoilPy3
+# Purpose:     Read a ZSoil project (mesh + full result history) via the zsoil-output
 #              SDK and export it as a ParaView-readable VTK time series: one .vtu
 #              per (converged step, element group) plus a .pvd collection. This
 #              mirrors the file-naming and per-group-file conventions of
@@ -15,7 +15,7 @@
 #              its docstring for the same options as real Python arguments.
 #
 # Requires:    numpy, vtk  (pip install numpy vtk)
-#              ZSoilPy3 SDK on disk (see zsoilpy_env.py for how to point at yours)
+#              zsoil-output SDK on disk (see zsoil_output_env.py for how to point at yours)
 #-------------------------------------------------------------------------------
 
 import os
@@ -24,8 +24,8 @@ import argparse
 from collections import defaultdict
 
 sys.path.append(os.path.dirname(os.path.realpath(__file__)))
-from zsoilpy_env import ensure_zsoilpy_on_path
-ensure_zsoilpy_on_path()
+from zsoil_output_env import ensure_zsoil_output_on_path
+ensure_zsoil_output_on_path()
 
 from C_Mesh import *  # noqa: F401,F403  (brings in Mesh, Element, Material, ...)
 from C_HistoryOfExecution import HistoryOfExecution
@@ -113,7 +113,7 @@ GROUP_SHORT_NAMES = {
 # missing from that list) on first use.
 # (Previously Element.group used "MEMBRANES" (plural) while the .rcf file and
 # Mesh.groups_with_rsl used "MEMBRANE" (singular), which broke rcf lookups for
-# this group entirely -- this has since been fixed directly in the ZSoilPy3 SDK
+# this group entirely -- this has since been fixed directly in the zsoil-output SDK
 # (C_Element_memb_L2/Q4/T3.py, C_Element.py) to consistently use "MEMBRANE".)
 
 # Nodal result blocks: (dict_key for NodalResults.get_nodal_results, rcf attribute holding item layout)
@@ -153,7 +153,7 @@ DEFAULT_ELEMENT_ARRAYS = {
 
 # get_tstr() now lives in vtk_cut_utils.py (no SDK dependency there), so
 # scripts that only need to build a .vtu filename don't have to import the
-# ZSoilPy3 SDK; re-exported here so `from zsoil_to_vtk import get_tstr`
+# zsoil-output SDK; re-exported here so `from zsoil_to_vtk import get_tstr`
 # (used elsewhere in this repo) keeps working unchanged.
 from vtk_cut_utils import get_tstr  # noqa: F401
 
@@ -323,7 +323,7 @@ def get_element_local_axes(element, mesh):
     are expressed in -- or None if this element has no convention set up
     here.
 
-    - SHELLS and 3D CONTACT (C_Q4/C_T3): taken directly from ZSoilPy3's own
+    - SHELLS and 3D CONTACT (C_Q4/C_T3): taken directly from zsoil-output's own
       reference geometry (Element.ref_ele.get_T_LG0()); local_z is the
       element's own normal, local_x/local_y span its plane. This is the
       element's natural, untransformed local base -- Element.

@@ -18,7 +18,13 @@
 import os
 import sys
 
-sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), os.pardir))
+# This example's own folder -- anchors the vtk_dir config value below to it
+# (rather than leaving it a bare relative string resolved against the
+# current working directory) so the script works no matter where it's run
+# from.
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+sys.path.append(os.path.join(HERE, os.pardir))
 from vtk_cut_utils import CutPlane, project_on_plane, get_tstr
 
 import numpy as np
@@ -83,7 +89,7 @@ def moment_and_shear_along(vertical_dir, local_x, local_y, M, Q):
     (Qx, Qy) into the moment/shear about/across a horizontal axis aligned
     with `vertical_dir` -- the physically meaningful "cantilever bending"
     quantities for a wall, regardless of which way it faces. Reproduces
-    ZSoilPy3's own Element.set_transf_matrices() + Shell_EleResults
+    zsoil-output's own Element.set_transf_matrices() + Shell_EleResults
     transform (Muser = T*M, Quser = T*Q, from C_Element_Surf_generic.py's
     get_T_user_VEC/get_T_user_TNS) directly from the exported local axes,
     without needing the SDK.
@@ -228,7 +234,7 @@ if __name__ == "__main__":
     main(cut_planes,
          prob="3Ddeepex",
          step=6,
-         vtk_dir="pv",
+         vtk_dir=os.path.join(HERE, "pv"),
          wall_mat=21,
          vertical_dir=(0, 1, 0),
          select_tol=1)

@@ -33,7 +33,13 @@
 import os
 import sys
 
-sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), os.pardir))
+# This example's own folder -- anchors the vtk_dir config value below to it
+# (rather than leaving it a bare relative string resolved against the
+# current working directory) so the script works no matter where it's run
+# from.
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+sys.path.append(os.path.join(HERE, os.pardir))
 from vtk_cut_utils import CutPlane, project_on_plane, get_tstr
 
 import numpy as np
@@ -356,7 +362,7 @@ if __name__ == "__main__":
          prob="3Dtunnel",
          step=2,
          step_labels={2: u"End of construction"},
-         vtk_dir="pv",
+         vtk_dir=os.path.join(HERE, "pv"),
          lining_mat=2,
          neutral_axis_mat=4,
          up_dir=up,

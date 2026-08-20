@@ -8,7 +8,7 @@
 # Requires:    a VOLUMICS .vtu already exported for the requested step by
 #              zsoil_to_vtk.py -- it must carry a 'Material' cell array
 #              (on by default). This script reads that .vtu for geometry,
-#              and the raw ZSoil project (via ZSoilPy3) only for material
+#              and the raw ZSoil project (via zsoil-output) only for material
 #              labels used in the legend.
 #
 # Author:      Matthias Preisig
@@ -19,9 +19,15 @@
 import os
 import sys
 
-sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), os.pardir))
-from zsoilpy_env import ensure_zsoilpy_on_path
-ensure_zsoilpy_on_path()
+# This example's own folder -- anchors the zs_path/vtk_dir config values
+# below to it (rather than leaving them as bare relative strings resolved
+# against the current working directory) so the script works no matter
+# where it's run from.
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+sys.path.append(os.path.join(HERE, os.pardir))
+from zsoil_output_env import ensure_zsoil_output_on_path
+ensure_zsoil_output_on_path()
 from zsoil_to_vtk import get_tstr
 from vtk_cut_utils import CutPlane, project_on_plane, GetDiscreteColormap
 
@@ -144,6 +150,6 @@ if __name__ == "__main__":
     main(cut_planes,
          prob="3Ddeepex",
          step=6,
-         zs_path="zsoil-files",
-         vtk_dir="pv",
+         zs_path=os.path.join(HERE, "zsoil-files"),
+         vtk_dir=os.path.join(HERE, "pv"),
          matlist=(1, 2, 3, 4, 5, 6))

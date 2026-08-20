@@ -1,6 +1,6 @@
 # zsoil-output-examples
 
-A collection of examples using ZSoilPy to process ZSoil results.
+A collection of examples using zsoil-output to process ZSoil results.
 
 ## Installation
 
@@ -9,13 +9,13 @@ Clone the repository to your local machine:
    git clone https://github.com/ZSoil-FEM/zsoil-output-examples.git
    ```
 
-The scripts import the `ZSoilPy3` package from the ZSoil installation directory (see the
+The scripts import the `zsoil-output` package from the ZSoil installation directory (see the
 `sys.path.append(...)` line near the top of each script) — running them requires a local
 ZSoil install, not just this repository.
 
 ## What's in here
 
-Three worked examples, each pairing a ZSoil input deck with a set of Python scripts that
+Four worked examples, each pairing a ZSoil input deck with a set of Python scripts that
 read the solver's result files and turn them into figures:
 
 | Example | Problem | Scripts |
@@ -88,13 +88,13 @@ Example output at T=5.0:
 `vtk-examples/` takes a different approach from the two examples above: instead of
 every plotting script reading the ZSoil result files directly, one shared exporter
 (`zsoil_to_vtk.py`) turns the mesh + results into a ParaView-readable VTK time series
-once, and everything downstream reads *that* — mostly without touching ZSoilPy3 at all.
+once, and everything downstream reads *that* — mostly without touching zsoil-output at all.
 
 ```mermaid
 graph LR
   A["Input deck<br/>*.inp / *.dat"] --> B["ZSoil solver"]
   B --> C[("Binary result set<br/>.his .rcf .rNN/.sNN")]
-  C --> D["zsoil_to_vtk.py<br/>(needs ZSoilPy3)"]
+  C --> D["zsoil_to_vtk.py<br/>(needs zsoil-output)"]
   D --> E[(".vtu per step/group<br/>+ .pvd collection")]
   E --> F["plot_*.py<br/>vtk + numpy + matplotlib only"]
   F --> G["figures<br/>.png"]
@@ -105,9 +105,9 @@ underneath it (currently just `3Ddeepex/`):
 
 | File | Purpose |
 |---|---|
-| `zsoilpy_env.py` | Locates ZSoilPy3 on disk (same helper as `BerlinSand/`/`PileFoundation/`) |
-| `zsoil_to_vtk.py` | Exports one project to `.vtu`/`.pvd` (`export_to_vtk()`); the only file here that needs ZSoilPy3 |
-| `vtk_cut_utils.py` | `CutPlane`, `project_on_plane`, `GetDiscreteColormap`, `get_tstr` — no ZSoilPy3 dependency, shared by every cross-section script |
+| `zsoil_output_env.py` | Locates zsoil-output on disk (same helper as `BerlinSand/`/`PileFoundation/`) |
+| `zsoil_to_vtk.py` | Exports one project to `.vtu`/`.pvd` (`export_to_vtk()`); the only file here that needs zsoil-output |
+| `vtk_cut_utils.py` | `CutPlane`, `project_on_plane`, `GetDiscreteColormap`, `get_tstr` — no zsoil-output dependency, shared by every cross-section script |
 
 `export_to_vtk()` controls which steps, element groups and result arrays get written
 (`DEFAULT_ELEMENT_ARRAYS`) — including, for `SHELLS`, `BEAMS` and 3D `CONTACT`
@@ -127,9 +127,9 @@ vertical planes (`CutPlane`, from `vtk_cut_utils.py`) and plot the intersection.
 | Script | Selects | Extracts (API) | Produces |
 |---|---|---|---|
 | `extract_vtk.py` | — | `zsoil_to_vtk.export_to_vtk(...)` | `.vtu`/`.pvd` for the groups/steps this example needs, under `pv/` |
-| `plot_geology_profiles.py` | VOLUMICS elements crossed by each cut plane | `Material` cell array from the `.vtu`; material labels via ZSoilPy3 `Mesh` | Cross-section colored by material, legended by name — `<prob>_geol_<title>.png` |
+| `plot_geology_profiles.py` | VOLUMICS elements crossed by each cut plane | `Material` cell array from the `.vtu`; material labels via zsoil-output `Mesh` | Cross-section colored by material, legended by name — `<prob>_geol_<title>.png` |
 | `plot_result_profiles.py` | Same cut planes; `nodal` or `element` mode | A chosen nodal (e.g. `DISP_TRA`) or element (e.g. `STRESSES`) field/component, straight from the `.vtu` | Cross-section colored by that field: filled contours (`tricontourf`) for nodal, flat cell patches for element — `<prob>_<field>-<comp>_<mode>_<title>.png` |
-| `plot_wall_diagrams.py` | SHELLS wall elements crossed by a plane, near one along-wall location | Raw `SMOMENT`/`SQFORCE` + `LocalX`/`LocalY`/`LocalZ` + `DISP_TRA`, all from the `.vtu` — no ZSoilPy3 | Horizontal displacement, bending moment and shear force vs. altitude — `<prob>_wall_diagrams_<title>.png` |
+| `plot_wall_diagrams.py` | SHELLS wall elements crossed by a plane, near one along-wall location | Raw `SMOMENT`/`SQFORCE` + `LocalX`/`LocalY`/`LocalZ` + `DISP_TRA`, all from the `.vtu` — no zsoil-output | Horizontal displacement, bending moment and shear force vs. altitude — `<prob>_wall_diagrams_<title>.png` |
 
 Example output, wall diagrams at T=6:
 
@@ -164,7 +164,7 @@ tangential/hoop, axial) frame and integrated across the strip into M, N and T.
 | Script | Selects | Extracts (API) | Produces |
 |---|---|---|---|
 | `extract_vtk.py` | — | `zsoil_to_vtk.export_to_vtk(...)`, once for `VOLUMICS` and once for the `SHELLS` neutral axis (`include_inactive=True`) | `.vtu`/`.pvd` under `pv/` |
-| `integrate_mnt_from_continuum.py` | Lining `VOLUMICS` and neutral-axis `SHELLS` cut by each `axial_sections` plane, then integrated ring point by ring point | `STRESSES` from the `.vtu`, rotated into a local radial/hoop/axial frame — no ZSoilPy3 | Ring cross section with a hoop-stress distribution diagram, plus bending-moment/normal-force/eccentricity diagrams offset from the neutral axis — `<prob>_stresses_T<step>_sect<k>.png` |
+| `integrate_mnt_from_continuum.py` | Lining `VOLUMICS` and neutral-axis `SHELLS` cut by each `axial_sections` plane, then integrated ring point by ring point | `STRESSES` from the `.vtu`, rotated into a local radial/hoop/axial frame — no zsoil-output | Ring cross section with a hoop-stress distribution diagram, plus bending-moment/normal-force/eccentricity diagrams offset from the neutral axis — `<prob>_stresses_T<step>_sect<k>.png` |
 
 Note: the M/N/eccentricity diagrams are discontinuous where the ring is
 stitched together from independent segments — this is expected, not a bug in
@@ -183,7 +183,7 @@ Example output at T=2, two cross sections along the tunnel axis:
 </tr>
 </table>
 
-## ZSoilPy3 API surface used
+## zsoil-output API surface used
 
 `BerlinSand/` and `PileFoundation/` touch: `C_Mesh`, `C_HistoryOfExecution`,
 `C_Rcf_info`, `C_NodalResults`, `C_BeamResults`, `C_TrussResults`,

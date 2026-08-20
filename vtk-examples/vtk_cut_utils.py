@@ -30,7 +30,7 @@ def get_tstr(t):
     '001_20' (integer part zero-padded to 3 digits, fractional part as
     hundredths zero-padded to 2 digits). Lives here rather than in
     zsoil_to_vtk.py so scripts that only need to build a .vtu filename don't
-    have to import the ZSoilPy3 SDK to get it."""
+    have to import the zsoil-output SDK to get it."""
     intpart = int(float("%1.2f" % t))
     frac = int(round(100 * (t - intpart)))
     if frac >= 100:

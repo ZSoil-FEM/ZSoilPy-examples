@@ -13,8 +13,8 @@ import os
 import sys
 
 sys.path.append(os.path.dirname(os.path.realpath(__file__)))
-from zsoilpy_env import ensure_zsoilpy_on_path
-ensure_zsoilpy_on_path()
+from zsoil_output_env import ensure_zsoil_output_on_path
+ensure_zsoil_output_on_path()
 
 import matplotlib.pyplot as plt
 

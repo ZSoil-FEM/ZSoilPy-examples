@@ -19,7 +19,7 @@
 #              and/or the element array ('element' mode) you want to plot.
 #              Component layouts (e.g. STRESSES -> XX,YY,XY,ZZ) aren't
 #              stored in the .vtu, so this script resolves component names
-#              against the ZSoil project's own .rcf (via ZSoilPy3).
+#              against the ZSoil project's own .rcf (via zsoil-output).
 #
 # Author:      Matthias Preisig
 # Created:     2026
@@ -29,9 +29,15 @@
 import os
 import sys
 
-sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), os.pardir))
-from zsoilpy_env import ensure_zsoilpy_on_path
-ensure_zsoilpy_on_path()
+# This example's own folder -- anchors the zs_path/vtk_dir config values
+# below to it (rather than leaving them as bare relative strings resolved
+# against the current working directory) so the script works no matter
+# where it's run from.
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+sys.path.append(os.path.join(HERE, os.pardir))
+from zsoil_output_env import ensure_zsoil_output_on_path
+ensure_zsoil_output_on_path()
 from zsoil_to_vtk import get_tstr
 from vtk_cut_utils import CutPlane, project_on_plane, GetDiscreteColormap
 
@@ -247,8 +253,8 @@ if __name__ == "__main__":
     main(cut_planes,
          prob="3Ddeepex",
          step=6,
-         zs_path="zsoil-files",
-         vtk_dir="pv",
+         zs_path=os.path.join(HERE, "zsoil-files"),
+         vtk_dir=os.path.join(HERE, "pv"),
          mode="nodal",
          field="DISP_TRA",
          comp="X",
@@ -258,8 +264,8 @@ if __name__ == "__main__":
     main(cut_planes,
          prob="3Ddeepex",
          step=6,
-         zs_path="zsoil-files",
-         vtk_dir="pv",
+         zs_path=os.path.join(HERE, "zsoil-files"),
+         vtk_dir=os.path.join(HERE, "pv"),
          mode="element",
          field="STRESSES",
          comp="XX",

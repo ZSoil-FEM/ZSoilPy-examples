@@ -37,7 +37,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch, Polygon
 from matplotlib.collections import PatchCollection
 
-from C_Mesh import Mesh
+from zsoil_output.C_Mesh import Mesh
 
 
 # The 'mat' colormap in GetDiscreteColormap is a fixed 20-color palette (not

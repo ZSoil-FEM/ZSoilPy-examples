@@ -19,10 +19,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.tri as tri
 
-import C_Mesh
-import C_HistoryOfExecution as C_His
-import C_Rcf_info as C_Rcf
-import C_NodalResults as C_NodRes
+import zsoil_output.C_Mesh as C_Mesh
+import zsoil_output.C_HistoryOfExecution as C_His
+import zsoil_output.C_Rcf_info as C_Rcf
+import zsoil_output.C_NodalResults as C_NodRes
 
 from result_utils import select_static_steps
 

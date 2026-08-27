@@ -49,7 +49,7 @@ import matplotlib.tri as tri
 from matplotlib.patches import Polygon
 from matplotlib.collections import PatchCollection
 
-from C_Rcf_info import RCF_info
+from zsoil_output.C_Rcf_info import RCF_info
 
 
 # GetDiscreteColormap's 'ZSoil_maps' scale interpolates smoothly, so unlike

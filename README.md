@@ -105,7 +105,7 @@ underneath it (currently just `3Ddeepex/`):
 
 | File | Purpose |
 |---|---|
-| `zsoil_output_env.py` | Locates zsoil-output on disk (same helper as `BerlinSand/`/`PileFoundation/`) |
+| `zsoil_output_env.py` | Checks zsoil-output is pip-installed, with a clear error if not (same helper as `BerlinSand/`/`PileFoundation/`) |
 | `zsoil_to_vtk.py` | Exports one project to `.vtu`/`.pvd` (`export_to_vtk()`); the only file here that needs zsoil-output |
 | `vtk_cut_utils.py` | `CutPlane`, `project_on_plane`, `GetDiscreteColormap`, `get_tstr` — no zsoil-output dependency, shared by every cross-section script |
 

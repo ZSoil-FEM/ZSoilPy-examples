@@ -18,12 +18,12 @@ ensure_zsoil_output_on_path()
 
 import matplotlib.pyplot as plt
 
-import C_Mesh
-import C_HistoryOfExecution as C_His
-import C_Rcf_info as C_Rcf
-import C_BeamResults as C_Beam_Res
-import C_TrussResults as C_Truss_Res
-import C_NodalResults as C_NodRes
+import zsoil_output.C_Mesh as C_Mesh
+import zsoil_output.C_HistoryOfExecution as C_His
+import zsoil_output.C_Rcf_info as C_Rcf
+import zsoil_output.C_BeamResults as C_Beam_Res
+import zsoil_output.C_TrussResults as C_Truss_Res
+import zsoil_output.C_NodalResults as C_NodRes
 
 from result_utils import select_static_steps
 

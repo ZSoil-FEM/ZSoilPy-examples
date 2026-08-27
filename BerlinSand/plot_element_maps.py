@@ -19,11 +19,11 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 from matplotlib.collections import PatchCollection
 
-import C_Mesh
-import C_HistoryOfExecution as C_His
-import C_Rcf_info as C_Rcf
-import C_NodalResults as C_NodRes
-import C_ContinuumResults
+import zsoil_output.C_Mesh as C_Mesh
+import zsoil_output.C_HistoryOfExecution as C_His
+import zsoil_output.C_Rcf_info as C_Rcf
+import zsoil_output.C_NodalResults as C_NodRes
+import zsoil_output.C_ContinuumResults as C_ContinuumResults
 
 from result_utils import select_static_steps
 

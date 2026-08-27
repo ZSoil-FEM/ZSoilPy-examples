@@ -22,11 +22,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 
-import C_Mesh
-import C_HistoryOfExecution as C_His
-import C_Rcf_info as C_Rcf
-import C_BeamResults as C_Beam_Res
-import C_Contact_3D_Results as C_Cnt_Res
+import zsoil_output.C_Mesh as C_Mesh
+import zsoil_output.C_HistoryOfExecution as C_His
+import zsoil_output.C_Rcf_info as C_Rcf
+import zsoil_output.C_BeamResults as C_Beam_Res
+import zsoil_output.C_Contact_3D_Results as C_Cnt_Res
 
 # ZSoil's interface PLA_CODE convention: 16 marks a Gauss point where the
 # shaft has reached full shear (friction) mobilization - see the ZSoil

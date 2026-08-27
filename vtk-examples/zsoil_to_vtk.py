@@ -15,7 +15,7 @@
 #              its docstring for the same options as real Python arguments.
 #
 # Requires:    numpy, vtk  (pip install numpy vtk)
-#              zsoil-output SDK on disk (see zsoil_output_env.py for how to point at yours)
+#              zsoil-output (pip install zsoil-output; see zsoil_output_env.py)
 #-------------------------------------------------------------------------------
 
 import os
@@ -27,11 +27,11 @@ sys.path.append(os.path.dirname(os.path.realpath(__file__)))
 from zsoil_output_env import ensure_zsoil_output_on_path
 ensure_zsoil_output_on_path()
 
-from C_Mesh import *  # noqa: F401,F403  (brings in Mesh, Element, Material, ...)
-from C_HistoryOfExecution import HistoryOfExecution
-from C_Rcf_info import RCF_info
-from C_NodalResults import NodalResults
-from C_EleResults import EleResults
+from zsoil_output.C_Mesh import *  # noqa: F401,F403  (brings in Mesh, Element, Material, ...)
+from zsoil_output.C_HistoryOfExecution import HistoryOfExecution
+from zsoil_output.C_Rcf_info import RCF_info
+from zsoil_output.C_NodalResults import NodalResults
+from zsoil_output.C_EleResults import EleResults
 
 import numpy as np
 import vtk

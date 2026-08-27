@@ -19,10 +19,10 @@ ensure_zsoil_output_on_path()
 import numpy as np
 import matplotlib.pyplot as plt
 
-import C_Mesh
-import C_HistoryOfExecution as C_His
-import C_Rcf_info as C_Rcf
-import C_Contact_2D_Results as C_Cnt_Res
+import zsoil_output.C_Mesh as C_Mesh
+import zsoil_output.C_HistoryOfExecution as C_His
+import zsoil_output.C_Rcf_info as C_Rcf
+import zsoil_output.C_Contact_2D_Results as C_Cnt_Res
 
 from result_utils import select_static_steps
 
